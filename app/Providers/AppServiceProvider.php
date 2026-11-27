@@ -6,6 +6,7 @@ use Illuminate\Support\ServiceProvider;
 use Illuminate\Cache\RateLimiting\Limit;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\RateLimiter;
+use Illuminate\Support\Facades\URL;
 
 class AppServiceProvider extends ServiceProvider
 {
@@ -25,5 +26,9 @@ class AppServiceProvider extends ServiceProvider
         RateLimiter::for('contact', fn (Request $request) =>
             Limit::perMinute(3)->by($request->ip())
         );
+
+        if (config('app.env') === 'production') {
+            URL::forceScheme('https');
+        }
     }
 }
