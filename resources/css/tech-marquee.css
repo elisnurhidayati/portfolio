@@ -1,0 +1,67 @@
+/* =========================================
+   TECH MARQUEE — loop mulus, kecepatan lambat
+========================================= */
+
+.tech-marquee {
+    @apply overflow-hidden border-y border-cream-100/20 bg-wine-700;
+
+    /* Atur kecepatan di sini: makin besar = makin lambat.
+       Satu salinan ≈ 3.300px → 80s ≈ 40px/detik. */
+    --marquee-duration: 80s;
+    --marquee-gap: 3rem; /* jarak antar elemen = padding kanan grup (wajib sama) */
+}
+
+.tech-marquee__viewport {
+    @apply py-6;
+
+    /* fade halus di kedua tepi */
+    -webkit-mask-image: linear-gradient(to right, transparent, #000 6%, #000 94%, transparent);
+            mask-image: linear-gradient(to right, transparent, #000 6%, #000 94%, transparent);
+}
+
+.tech-marquee__track {
+    @apply flex font-serif text-[34px] italic text-cream-100;
+
+    width: max-content;
+    will-change: transform;
+    animation: tech-marquee-scroll var(--marquee-duration) linear infinite;
+}
+
+.tech-marquee:hover .tech-marquee__track {
+    animation-play-state: paused;
+}
+
+.tech-marquee__group {
+    @apply flex shrink-0 items-center;
+
+    gap: var(--marquee-gap);
+    /* padding kanan = gap, supaya jarak antar-salinan sama dengan jarak antar-item
+       → titik loop tidak terlihat */
+    padding-right: var(--marquee-gap);
+}
+
+.tech-marquee__item {
+    @apply whitespace-nowrap;
+}
+
+.tech-marquee__dot {
+    @apply shrink-0 bg-cream-100;
+
+    width: 0.5rem;
+    height: 0.5rem;
+    transform: rotate(45deg);
+}
+
+@keyframes tech-marquee-scroll {
+    from { transform: translate3d(0, 0, 0); }
+    to   { transform: translate3d(-50%, 0, 0); }
+}
+
+@media (max-width: 767px) {
+    .tech-marquee__track { font-size: 26px; }
+    .tech-marquee { --marquee-gap: 2rem; --marquee-duration: 65s; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .tech-marquee__track { animation-duration: 240s; }
+}

@@ -1,0 +1,1 @@
+<div id="glow" class="glow" aria-hidden="true"></div>

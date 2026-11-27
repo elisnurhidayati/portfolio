@@ -1,0 +1,21 @@
+{
+  "node_modules/lenis/dist/lenis.css": {
+    "file": "assets/lenis-BNWJ7Zcm.css",
+    "src": "node_modules/lenis/dist/lenis.css"
+  },
+  "resources/css/app.css": {
+    "file": "assets/app-B7M0VHwV.css",
+    "src": "resources/css/app.css",
+    "isEntry": true,
+    "name": "app",
+    "names": [
+      "app.css"
+    ]
+  },
+  "resources/js/app.js": {
+    "file": "assets/app-BBhkPM1f.js",
+    "name": "app",
+    "src": "resources/js/app.js",
+    "isEntry": true
+  }
+}

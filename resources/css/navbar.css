@@ -1,0 +1,293 @@
+/* =========================================
+   FLOATING NAVBAR  ("Floating Pill")
+   - Atas halaman : pill kaca penuh (blur)
+   - Setelah scroll: lingkaran berisi logo
+   - Hover / fokus : memanjang kembali jadi pill
+========================================= */
+
+.floating-navbar {
+    @apply fixed inset-x-0 top-0 z-50 flex justify-center;
+    padding: 12px 12px 0;
+    pointer-events: none;
+}
+
+.floating-navbar__shell {
+    position: relative;
+    pointer-events: auto;
+}
+
+
+/* =========================================
+   PANEL
+   Lebar dianimasikan lewat JS (px eksplisit),
+   isi cukup di-clip oleh overflow:hidden, sehingga
+   layout isi tidak pernah "melompat".
+========================================= */
+
+.floating-navbar__panel {
+    @apply relative flex items-center rounded-full
+           border border-wine-500/30
+           bg-ink-900/60 shadow-xl;
+
+    box-sizing: border-box;
+    width: max-content;
+    max-width: calc(100vw - 24px);
+    height: 44px;
+    padding: 0 6px;
+    gap: 8px;
+
+    overflow: hidden;
+    white-space: nowrap;
+
+    /* efek kaca */
+    -webkit-backdrop-filter: blur(16px) saturate(140%);
+            backdrop-filter: blur(16px) saturate(140%);
+
+    transition:
+        width 700ms cubic-bezier(0.22, 1, 0.36, 1),
+        background-color 400ms ease,
+        border-color 400ms ease,
+        box-shadow 400ms ease;
+}
+
+/* Sudah di-scroll → lebih solid agar terbaca di atas konten */
+.floating-navbar[data-scrolled="true"] .floating-navbar__panel {
+    @apply bg-ink-900/90 border-wine-500/40;
+}
+
+/* Scroll + sedang melebar (hover / pin) → border aksen */
+.floating-navbar[data-scrolled="true"]:not([data-collapsed="true"])
+.floating-navbar__panel {
+    @apply border-wine-500/80;
+}
+
+
+/* =========================================
+   LOGO
+========================================= */
+
+.floating-navbar__brand {
+    @apply flex shrink-0 items-center rounded-full;
+    gap: 8px;
+    text-decoration: none;
+}
+
+.floating-navbar__brand:focus-visible {
+    @apply outline outline-2 outline-offset-2 outline-wine-300;
+}
+
+.floating-navbar__logo {
+    @apply grid shrink-0 place-items-center
+           rounded-full border border-wine-500/60
+           bg-ink-800;
+
+    /* 32px + padding panel 6px*2 = 44px → lingkaran sempurna saat collapse */
+    width: 32px;
+    height: 32px;
+    padding: 5px;
+
+    transition: transform 400ms ease;
+}
+
+.floating-navbar__brand:hover .floating-navbar__logo {
+    transform: scale(1.08);
+}
+
+.floating-navbar__logo img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+.floating-navbar__brand-name {
+    display: block;
+    max-width: 140px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+
+    @apply text-xs font-semibold tracking-wide text-cream-100;
+}
+
+
+/* =========================================
+   ELEMEN YANG MUNCUL / HILANG
+   Tidak mengubah layout; hanya fade + geser.
+========================================= */
+
+.floating-navbar__expandable {
+    flex: 0 0 auto;
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transform: translateX(-10px);
+
+    /* collapse: hilang cepat sebelum panel mengecil */
+    transition:
+        opacity 180ms ease,
+        transform 400ms cubic-bezier(0.22, 1, 0.36, 1),
+        visibility 0s linear 200ms;
+}
+
+.floating-navbar:not([data-collapsed="true"]) .floating-navbar__expandable {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    transform: translateX(0);
+
+    /* expand: muncul sedikit tertunda mengikuti panel */
+    transition:
+        opacity 350ms ease 180ms,
+        transform 700ms cubic-bezier(0.22, 1, 0.36, 1) 120ms,
+        visibility 0s;
+}
+
+
+/* =========================================
+   DESKTOP NAVIGATION
+========================================= */
+
+.floating-navbar__desktop {
+    @apply hidden items-center;
+    gap: 2px;
+    margin-right: 4px;
+}
+
+.floating-navbar__link {
+    @apply inline-flex items-center justify-center
+           rounded-full px-2.5 py-1.5
+           text-[11px] uppercase tracking-wide
+           text-cream-100 transition-colors duration-300;
+}
+
+.floating-navbar__link:hover,
+.floating-navbar__link:focus-visible {
+    @apply bg-wine-500/15 text-wine-300 outline-none;
+}
+
+/* Link aktif (scrollspy) — setara "Home" oranye di video */
+.floating-navbar__link.is-active {
+    @apply text-wine-300;
+}
+
+.floating-navbar__contact {
+    @apply ml-1 inline-flex items-center justify-center
+           rounded-full border border-wine-500/60
+           px-3.5 py-1.5 text-[11px] uppercase
+           tracking-wide text-cream-100
+           transition-all duration-300;
+}
+
+.floating-navbar__contact:hover,
+.floating-navbar__contact:focus-visible {
+    @apply bg-wine-500 text-white outline-none;
+}
+
+
+/* =========================================
+   MOBILE — BOTTOM TAB BAR
+   Zona jempol: menempel di bawah, target sentuh >= 44px,
+   menghormati safe-area (iPhone home indicator).
+========================================= */
+
+.floating-tabbar {
+    @apply fixed inset-x-0 bottom-0 z-50 flex justify-center;
+    padding: 0 12px calc(10px + env(safe-area-inset-bottom, 0px));
+    pointer-events: none;
+}
+
+.floating-tabbar__list {
+    @apply m-0 flex list-none items-stretch rounded-full
+           border border-wine-500/40 bg-ink-900/85 shadow-2xl;
+
+    box-sizing: border-box;
+    width: 100%;
+    max-width: 420px;
+    padding: 6px;
+    gap: 2px;
+    pointer-events: auto;
+
+    -webkit-backdrop-filter: blur(16px) saturate(140%);
+            backdrop-filter: blur(16px) saturate(140%);
+}
+
+.floating-tabbar__item {
+    flex: 1 1 0;
+    min-width: 0;
+}
+
+.floating-tabbar__link {
+    @apply flex flex-col items-center justify-center
+           rounded-full text-cream-100/70
+           transition-colors duration-300;
+
+    min-height: 48px;
+    gap: 2px;
+    padding: 6px 2px;
+    text-decoration: none;
+    -webkit-tap-highlight-color: transparent;
+    touch-action: manipulation;
+}
+
+.floating-tabbar__link svg {
+    width: 20px;
+    height: 20px;
+    transition: transform 300ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.floating-tabbar__link span {
+    @apply text-[10px] font-medium leading-none tracking-wide;
+    max-width: 100%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.floating-tabbar__link:active {
+    @apply bg-wine-500/20;
+}
+
+.floating-tabbar__link:focus-visible {
+    @apply bg-wine-500/15 text-wine-300 outline-none;
+}
+
+/* Tab aktif (scrollspy) */
+.floating-tabbar__link.is-active {
+    @apply bg-wine-500/20 text-wine-300;
+}
+
+.floating-tabbar__link.is-active svg {
+    transform: translateY(-1px) scale(1.08);
+}
+
+
+/* =========================================
+   RESPONSIVE
+========================================= */
+
+/* Desktop: pill di atas, tab bar disembunyikan */
+@media (min-width: 1024px) {
+    .floating-navbar__desktop { display: flex; }
+    .floating-tabbar { display: none; }
+}
+
+/* Mobile: pill atas disembunyikan, tab bar di bawah.
+   Ruang bawah agar konten terakhir tidak tertutup. */
+@media (max-width: 1023px) {
+    .floating-navbar { display: none; }
+
+    body {
+        padding-bottom: calc(76px + env(safe-area-inset-bottom, 0px));
+    }
+
+    /* anchor tidak tertutup apa pun saat lompat */
+    html { scroll-padding-bottom: 88px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .floating-navbar__panel,
+    .floating-navbar__expandable,
+    .floating-navbar__logo,
+    .floating-tabbar__link,
+    .floating-tabbar__link svg {
+        transition-duration: 0.01ms;
+    }
+}
