@@ -10,7 +10,7 @@ return [
     'email'    => env('PORTFOLIO_EMAIL', env('MAIL_FROM_ADDRESS')),
     'linkedin' => 'https://www.linkedin.com/in/elis-nurhidayati',
     'github'   => 'https://github.com/elisnurhidayati',
-    'cv'       => '/cv/CV_Elis_Nurhidayati.pdf',
+    'cv'       => '/cv/cv_elis_nurhidayati.pdf',
 
     'intro' => 'A Fresh Graduate Informatics Engineering from Politeknik Negeri Malang, with an interest in Full Stack development and the professional application of AI in the workplace.',
 
